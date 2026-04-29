@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>صفحة الحب بالكود</title>
+    <style>
+        body {
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 500px;
+            height: 400px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* رسم القلب الكبير المكون من قلوب صغيرة */
+        .heart-grid {
+            display: grid;
+            grid-template-columns: repeat(13, 20px);
+            gap: 2px;
+            margin-bottom: 20px;
+        }
+
+        .mini-heart {
+            width: 15px;
+            height: 15px;
+            background: #d31d24;
+            position: relative;
+            transform: rotate(-45deg);
+            opacity: 0;
+            /* للتحريك */
+            animation: popIn 0.5s ease forwards;
+        }
+
+        .mini-heart::before,
+        .mini-heart::after {
+            content: "";
+            width: 15px;
+            height: 15px;
+            background: #d31d24;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .mini-heart::before {
+            top: -7px;
+            left: 0;
+        }
+
+        .mini-heart::after {
+            left: 7px;
+            top: 0;
+        }
+
+        /* منطقة النص والشخصية */
+        .footer {
+            display: flex;
+            align-items: flex-end;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .character {
+            width: 80px;
+            height: 100px;
+            position: relative;
+        }
+
+        /* رسم الشخصية بالـ CSS */
+        .char-body {
+            width: 50px;
+            height: 60px;
+            border: 3px solid black;
+            border-radius: 40% 40% 30% 30%;
+            background: white;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .char-head {
+            width: 60px;
+            height: 50px;
+            border: 3px solid black;
+            border-radius: 50%;
+            background: white;
+            position: absolute;
+            top: 0;
+            left: -5px;
+        }
+
+        .eyes {
+            position: absolute;
+            top: 25px;
+            left: 15px;
+            width: 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .eye {
+            width: 5px;
+            height: 5px;
+            background: black;
+            border-radius: 50%;
+        }
+
+        .biu-text {
+            position: absolute;
+            right: -30px;
+            top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            transform: rotate(10deg);
+        }
+
+        .love-text {
+            font-size: 40px;
+            color: #d63384;
+            font-family: 'Georgia', serif;
+            margin: 0;
+        }
+
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="heart-grid" id="grid"></div>
+
+        <div class="footer">
+            <div class="character">
+                <div class="char-body"></div>
+                <div class="char-head">
+                    <div class="eyes">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+                </div>
+                <span class="biu-text">biu ✨</span>
+            </div>
+            <h1 class="love-text">I Love You</h1>
+        </div>
+    </div>
+
+    <script>
+        // توزيع القلوب برمجياً لرسم شكل القلب الكبير
+        const grid = document.getElementById('grid');
+        const pattern = [
+            [0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0],
+            [0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0],
+            [1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1],
+            [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+            [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+            [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0],
+            [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+            [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+            [0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0]
+        ];
+
+        pattern.forEach((row, rIdx) => {
+            row.forEach((val, cIdx) => {
+                const el = document.createElement('div');
+                if (val === 1) {
+                    el.className = 'mini-heart';
+                    el.style.animationDelay = (rIdx * 0.05) + 's';
+                    grid.appendChild(el);
+                } else {
+                    grid.appendChild(document.createElement('div'));
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
